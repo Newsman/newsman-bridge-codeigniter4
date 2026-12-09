@@ -1,0 +1,52 @@
+{
+    "name": "newsman/newsman-bridge-codeigniter4",
+    "description": "Use the NewsMAN PHP SDK in a CodeIgniter 4 application: a config class, the API client as a service, CodeIgniter's log, a spark command",
+    "type": "library",
+    "keywords": ["newsman", "codeigniter", "codeigniter4", "email", "newsletter", "sms"],
+    "license": "MIT",
+    "require": {
+        "php": "^8.1",
+        "codeigniter4/framework": "^4.4",
+        "newsman/newsman-sdk-php": "^1.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "phpunit/phpunit": "^10.5 || ^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Newsman\\Bridge\\CodeIgniter4\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Newsman\\Bridge\\CodeIgniter4\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs:fix": "php-cs-fixer fix",
+        "check": [
+            "@cs",
+            "@test"
+        ]
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/Newsman/newsman-sdk-php.git",
+            "no-api": true
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
